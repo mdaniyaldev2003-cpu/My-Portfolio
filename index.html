@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Muhammad Daniyal is a Data Engineer focused on Python, SQL, Apache Kafka, Spark, Airflow, dbt and AWS. Explore data engineering projects, experience and certifications.">
+  <meta name="theme-color" content="#08111f">
+  <meta property="og:title" content="Muhammad Daniyal | Data Engineer Portfolio">
+  <meta property="og:description" content="Data engineering projects in batch processing, CDC, streaming, cloud data lakes and orchestration.">
+  <meta property="og:type" content="website">
+  <title>Muhammad Daniyal | Data Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08111f;
+      --bg-soft: #0c1728;
+      --panel: rgba(17, 31, 51, .78);
+      --panel-solid: #111f33;
+      --panel-2: #152640;
+      --text: #eef5ff;
+      --muted: #a5b4c8;
+      --subtle: #778ba5;
+      --line: rgba(167, 190, 220, .15);
+      --cyan: #48d7e8;
+      --blue: #72a9ff;
+      --green: #9be7c4;
+      --gradient: linear-gradient(120deg, #48d7e8 0%, #72a9ff 52%, #a6f0ce 100%);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .27);
+      --radius: 22px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 3%, rgba(45, 161, 190, .13), transparent 34rem),
+        radial-gradient(ellipse at 93% 24%, rgba(76, 120, 201, .11), transparent 35rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .section { padding: 92px 0; position: relative; }
+    .eyebrow {
+      color: var(--cyan); text-transform: uppercase; letter-spacing: .17em;
+      font-size: .76rem; font-weight: 700; display: inline-flex; gap: 9px; align-items: center;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
+    h1, h2, h3, h4 { font-family: "Manrope", sans-serif; line-height: 1.22; margin: 0; }
+    h1 { font-size: clamp(2.6rem, 5.3vw, 4.55rem); letter-spacing: -.055em; font-weight: 800; }
+    h2 { font-size: clamp(2rem, 3.5vw, 2.85rem); letter-spacing: -.04em; font-weight: 800; }
+    h3 { font-size: 1.16rem; letter-spacing: -.02em; }
+    p { margin: 0; }
+    .section-head { max-width: 720px; margin: 0 auto 42px; text-align: center; }
+    .section-head .eyebrow { justify-content: center; }
+    .section-head h2 { margin-top: 11px; }
+    .section-head p { color: var(--muted); margin-top: 13px; font-size: 1rem; }
+
+    /* Navigation */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 13px 0; border-bottom: 1px solid transparent;
+      transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(8, 17, 31, .88); backdrop-filter: blur(18px);
+      border-color: var(--line); box-shadow: 0 8px 30px rgba(0,0,0,.18);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-family: "Manrope", sans-serif; font-weight: 800; }
+    .brand-mark {
+      width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+      color: #06111e; background: var(--gradient); font-size: .95rem; letter-spacing: -.04em;
+    }
+    .brand-name { font-size: 1rem; letter-spacing: -.02em; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); font-size: .88rem; text-decoration: none; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-contact {
+      border: 1px solid rgba(72,215,232,.4); border-radius: 999px; padding: 9px 16px;
+      color: var(--cyan) !important;
+    }
+    .nav-contact:hover { background: rgba(72,215,232,.1); }
+    .menu-toggle {
+      display: none; background: transparent; border: 1px solid var(--line);
+      color: var(--text); border-radius: 11px; width: 42px; height: 42px; font-size: 1.05rem;
+    }
+
+    /* Hero */
+    .hero { min-height: 760px; display: flex; align-items: center; padding: 145px 0 86px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr); gap: 48px; align-items: center; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(155,231,196,.24);
+      background: rgba(155,231,196,.07); color: var(--green); border-radius: 999px; font-size: .8rem; font-weight: 700;
+      margin-bottom: 25px;
+    }
+    .availability span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(155,231,196,.11); }
+    .hero h1 span { display: block; background: var(--gradient); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .hero-role { font-family: "Manrope", sans-serif; color: #d6e3f5; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; margin: 19px 0 11px; }
+    .hero-copy { color: var(--muted); max-width: 680px; font-size: 1.03rem; }
+    .hero-location { color: var(--subtle); margin-top: 17px; display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+    .hero-location i { color: var(--cyan); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 12px 19px; border-radius: 12px; font-weight: 700; font-size: .91rem;
+      text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--gradient); color: #06111e; box-shadow: 0 10px 30px rgba(72,215,232,.17); }
+    .btn-secondary { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: rgba(72,215,232,.5); background: rgba(72,215,232,.07); }
+    .hero-socials { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 25px; }
+    .hero-socials a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: .86rem; }
+    .hero-socials a:hover { color: var(--cyan); }
+    .hero-visual { position: relative; max-width: 320px; justify-self: center; width: 100%; }
+    .visual-card {
+      position: relative; padding: 14px; border-radius: 25px; border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(23,44,70,.93), rgba(12,25,43,.92)); box-shadow: var(--shadow);
+      transform: none;
+    }
+    .portrait {
+      width: 100%; aspect-ratio: 1 / 1.08; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(145deg, #16364c, #17243e); display: grid; place-items: center;
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+    .portrait-fallback { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 5rem; color: var(--cyan); }
+    .visual-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 4px 0;
+      color: var(--muted); font-size: .84rem;
+    }
+    .visual-caption strong { color: var(--text); display: block; font-size: .95rem; }
+    .visual-caption .mini-mark { color: var(--cyan); font-size: 1.5rem; }
+    .visual-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .visual-tag {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 11px;
+      border: 1px solid var(--line); background: rgba(255,255,255,.035); color: #dce9f8;
+      font-size: .72rem; font-weight: 700; white-space: nowrap;
+    }
+    .visual-tag i { color: var(--cyan); }
+
+    /* Proof strip */
+    .proof-strip { border-block: 1px solid var(--line); background: rgba(12,23,40,.65); }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof-item { padding: 24px 20px; border-right: 1px solid var(--line); text-align: center; }
+    .proof-item:last-child { border-right: 0; }
+    .proof-number { display: block; font-family: "Manrope",sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text); letter-spacing: -.04em; }
+    .proof-label { color: var(--muted); font-size: .79rem; }
+
+    /* About */
+    .about-panel {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; padding: 36px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .about-panel h3 { font-size: 1.45rem; margin: 10px 0 17px; }
+    .about-panel p { color: var(--muted); margin-bottom: 13px; }
+    .about-highlight {
+      border-left: 2px solid var(--cyan); padding: 4px 0 4px 20px; align-self: center;
+      color: #dce9f8; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 1.13rem; line-height: 1.7;
+    }
+    .about-points { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 21px; }
+    .about-point { color: var(--muted); font-size: .87rem; display: flex; gap: 9px; align-items: flex-start; }
+    .about-point i { color: var(--green); margin-top: 5px; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .skill-card {
+      padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: rgba(72,215,232,.35); }
+    .skill-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(72,215,232,.1); color: var(--cyan); font-size: 1.05rem; margin-bottom: 17px; }
+    .skill-card h3 { margin-bottom: 11px; font-size: 1.02rem; }
+    .skill-card p { color: var(--muted); font-size: .9rem; line-height: 1.8; }
+
+    /* Experience */
+    .experience-card {
+      max-width: 900px; margin: 0 auto; padding: 32px; border: 1px solid var(--line);
+      background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .experience-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    .experience-top h3 { font-size: 1.25rem; }
+    .experience-company { color: var(--cyan); font-weight: 700; margin-top: 5px; }
+    .experience-date { color: var(--subtle); font-size: .85rem; border: 1px solid var(--line); padding: 7px 12px; border-radius: 999px; }
+    .experience-intro { color: var(--muted); margin: 17px 0 22px; }
+    .task-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .task-card { padding: 18px; border-radius: 15px; background: rgba(255,255,255,.027); border: 1px solid var(--line); }
+    .task-card h4 { font-size: .95rem; margin-bottom: 8px; color: var(--text); }
+    .task-card p { color: var(--muted); font-size: .84rem; line-height: 1.7; }
+    .task-card .task-label { color: var(--cyan); font-size: .7rem; text-transform: uppercase; font-weight: 800; letter-spacing: .12em; display: block; margin-bottom: 8px; }
+
+    /* Projects */
+    .project-group-label { display: flex; align-items: center; gap: 12px; color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; }
+    .project-group-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+    .project-card {
+      min-width: 0; display: flex; flex-direction: column; padding: 27px; border: 1px solid var(--line);
+      border-radius: 20px; background: linear-gradient(150deg, rgba(20,39,63,.92), rgba(12,24,41,.95));
+      box-shadow: 0 15px 38px rgba(0,0,0,.12); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      position: relative; overflow: hidden;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(72,215,232,.42); box-shadow: 0 22px 50px rgba(0,0,0,.24); }
+    .project-card.featured::before { content: "FEATURED"; position: absolute; top: 19px; right: -31px; transform: rotate(38deg); width: 125px; text-align: center; background: var(--gradient); color: #071421; font-size: .61rem; font-weight: 900; letter-spacing: .1em; padding: 5px 0; }
+    .project-head { display: flex; gap: 15px; align-items: flex-start; margin-bottom: 15px; padding-right: 25px; }
+    .project-icon { flex: 0 0 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--cyan); background: rgba(72,215,232,.1); font-size: 1.1rem; }
+    .project-card h3 { font-size: 1.1rem; margin: 1px 0 5px; }
+    .project-type { color: var(--subtle); font-size: .76rem; font-weight: 600; }
+    .project-card > p { color: var(--muted); font-size: .9rem; line-height: 1.75; margin-bottom: 17px; }
+    .project-flow { padding: 12px 14px; margin: 0 0 17px; border-radius: 12px; background: rgba(4,12,23,.34); border: 1px solid rgba(167,190,220,.09); color: #c1d0e2; font-size: .75rem; line-height: 1.65; }
+    .project-flow strong { color: var(--cyan); font-weight: 700; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; margin-bottom: 19px; }
+    .tech-tags span { border: 1px solid rgba(167,190,220,.14); border-radius: 999px; padding: 4px 9px; color: #b7c8dd; background: rgba(255,255,255,.025); font-size: .7rem; font-weight: 600; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; flex-wrap: wrap; }
+    .project-result { color: var(--green); font-size: .77rem; font-weight: 700; }
+    .repo-link { text-decoration: none; color: var(--cyan); font-weight: 800; font-size: .83rem; display: inline-flex; align-items: center; gap: 8px; }
+    .repo-link:hover { color: #fff; }
+    .repo-url { font-size: .68rem; color: var(--subtle); margin-top: 8px; word-break: break-all; }
+    .repo-url a { color: inherit; text-decoration: none; }
+    .repo-url a:hover { color: var(--cyan); }
+    .secondary-projects { margin-top: 50px; }
+    .secondary-projects .project-card { padding: 23px; }
+    .secondary-projects .project-card > p { font-size: .85rem; }
+
+    /* Certificates */
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cert-card {
+      display: flex; flex-direction: column; padding: 23px; border-radius: 18px; border: 1px solid var(--line);
+      background: var(--panel); text-decoration: none; transition: transform .2s ease, border-color .2s ease;
+    }
+    .cert-card:hover { transform: translateY(-4px); border-color: rgba(72,215,232,.38); }
+    .cert-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--cyan); background: rgba(72,215,232,.1); font-size: 1.2rem; margin-bottom: 16px; }
+    .cert-badge { color: var(--cyan); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+    .cert-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .cert-card p { color: var(--muted); font-size: .82rem; }
+    .cert-link { display: inline-flex; gap: 7px; align-items: center; margin-top: 16px; color: var(--cyan); font-size: .8rem; font-weight: 800; }
+
+    /* Contact */
+    .contact-panel {
+      display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center;
+      padding: 38px; border-radius: 24px; border: 1px solid rgba(72,215,232,.22);
+      background: radial-gradient(circle at 100% 0%, rgba(72,215,232,.12), transparent 22rem), var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .contact-panel h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 9px 0 10px; }
+    .contact-panel p { color: var(--muted); max-width: 650px; }
+    .contact-links { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 20px; }
+    .contact-links a { text-decoration: none; color: var(--muted); font-size: .87rem; display: inline-flex; gap: 8px; align-items: center; }
+    .contact-links a:hover { color: var(--cyan); }
+    .contact-mail { white-space: nowrap; }
+
+    footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: var(--subtle); font-size: .8rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-inner a { color: var(--muted); text-decoration: none; }
+    .footer-inner a:hover { color: var(--cyan); }
+    .back-top {
+      position: fixed; right: 23px; bottom: 23px; width: 45px; height: 45px; border-radius: 14px;
+      border: 1px solid var(--line); color: var(--text); background: #152943; cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(8px); transition: .2s; z-index: 500;
+    }
+    .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .hero-grid { gap: 38px; grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr); }
+      .hero-visual { max-width: 290px; }
+      .nav-links { gap: 16px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .cert-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .section { padding: 72px 0; }
+      .site-header { padding: 10px 0; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links {
+        display: none; position: absolute; left: 16px; right: 16px; top: 64px; padding: 17px;
+        border: 1px solid var(--line); border-radius: 17px; background: rgba(10,22,38,.97);
+        box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 8px; }
+      .nav-contact { text-align: center; margin-top: 7px; }
+      .hero { min-height: auto; padding: 128px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; width: min(62%, 245px); max-width: 245px; justify-self: center; }
+      .visual-card { padding: 12px; border-radius: 21px; }
+      .portrait { border-radius: 15px; }
+      .visual-tags { gap: 7px; }
+      .visual-tag { font-size: .68rem; padding: 7px 9px; }
+      .hero-copy { font-size: .98rem; }
+      .proof-grid { grid-template-columns: repeat(2,1fr); }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .about-panel { grid-template-columns: 1fr; padding: 25px; gap: 22px; }
+      .about-points { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .task-grid { grid-template-columns: 1fr; }
+      .contact-panel { grid-template-columns: 1fr; padding: 27px; }
+      .contact-mail { justify-self: start; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2.65rem; }
+      .skills-grid, .cert-grid { grid-template-columns: 1fr; }
+      .proof-item { padding: 19px 8px; }
+      .proof-number { font-size: 1.35rem; }
+      .proof-label { font-size: .72rem; }
+      .experience-card { padding: 23px; }
+      .project-card { padding: 22px; }
+      .hero-actions .btn { width: 100%; }
+      .hero-visual { width: min(72%, 225px); }
+      .visual-caption { font-size: .75rem; }
+      .contact-links { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Muhammad Daniyal home">
+        <span class="brand-mark">MD</span><span class="brand-name">Muhammad Daniyal</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="availability"><span></span> Open to Junior Data Engineer & Internship Roles</div>
+          <div class="eyebrow">Data Engineering Portfolio</div>
+          <h1>Muhammad <span>Daniyal</span></h1>
+          <p class="hero-role">Data Engineer | Python · SQL · Kafka · Spark · Airflow · dbt · AWS</p>
+          <p class="hero-copy">I build practical data systems across batch ETL, change data capture, streaming pipelines, cloud data lakes, and analytics workflows. My work focuses on reliable ingestion, clean transformations, data quality, and secure data handling.</p>
+          <p class="hero-location"><i class="fa-solid fa-location-dot"></i> Rawalpindi, Pakistan</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-diagram-project"></i> Explore Projects</a>
+            <a class="btn btn-secondary" href="./resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> View CV</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/mdaniyaldev2003-cpu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/muhammad-daniyal-773786384" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="mailto:daniyalman2003@gmail.com"><i class="fa-regular fa-envelope"></i> Email</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-card">
+            <div class="portrait">
+              <!-- Keep the original profile photo from the portfolio repository. No generated portrait is used. -->
+              <img src="./1.jpg" alt="Muhammad Daniyal" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=&quot;portrait-fallback&quot;>MD</span>'">
+            </div>
+            <div class="visual-caption">
+              <div><strong>Data Engineering</strong><span>Batch · Streaming · Cloud</span></div>
+              <i class="fa-solid fa-code mini-mark"></i>
+            </div>
+            <div class="visual-tags" aria-label="Data engineering capabilities">
+              <span class="visual-tag"><i class="fa-solid fa-bolt"></i> Streaming &amp; CDC</span>
+              <span class="visual-tag"><i class="fa-solid fa-cloud"></i> AWS Data Lake</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip" aria-label="Project highlights">
+      <div class="container proof-grid">
+        <div class="proof-item"><span class="proof-number">1.28M+</span><span class="proof-label">Olist records ingested</span></div>
+        <div class="proof-item"><span class="proof-number">14/14</span><span class="proof-label">Gold data checks passed</span></div>
+        <div class="proof-item"><span class="proof-number">6</span><span class="proof-label">dbt models executed</span></div>
+        <div class="proof-item"><span class="proof-number">4</span><span class="proof-label">Featured engineering projects</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">About</div>
+          <h2>Building reliable <span style="color:var(--cyan)">data foundations</span></h2>
+          <p>Computer Science undergraduate focused on practical Data Engineering and modern data platforms.</p>
+        </div>
+        <div class="about-panel">
+          <div>
+            <div class="eyebrow">My approach</div>
+            <h3>From raw data to trusted datasets.</h3>
+            <p>I am a Computer Science undergraduate at National Skills University (2023–2027), focused on Data Engineering. I enjoy turning raw data into dependable datasets through structured ingestion, transformation, orchestration, and validation.</p>
+            <p>My hands-on projects cover MySQL CDC with Debezium and Kafka, Spark and Delta Lake processing, AWS S3-based data lakes, dbt transformations, and Airflow workflows. I also build API-driven ETL systems and monitoring dashboards.</p>
+            <div class="about-points">
+              <div class="about-point"><i class="fa-solid fa-check"></i><span>Batch and streaming data pipelines</span></div>
+              <div class="about-point"><i class="fa-solid fa-check"></i><span>CDC and data lakehouse architecture</span></div>
+              <div class="about-point"><i class="fa-solid fa-check"></i><span>Data quality and PII protection</span></div>
+              <div class="about-point"><i class="fa-solid fa-check"></i><span>Cloud storage and analytics</span></div>
+            </div>
+          </div>
+          <div class="about-highlight">
+            “I focus on building maintainable data pipelines with clear data flow, reliable processing, and validation at each stage — not just connecting tools together.”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Technical toolkit</div>
+          <h2>Core <span style="color:var(--cyan)">skills</span></h2>
+          <p>Technologies applied across my data engineering projects and internship tasks.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Programming & Querying</h3>
+            <p>Python, SQL, Bash, Pandas, NumPy</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3>Data Engineering</h3>
+            <p>ETL/ELT, Batch Processing, CDC, Data Modeling, Medallion Architecture, Deduplication, Data Quality</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <h3>Streaming & Processing</h3>
+            <p>Apache Kafka, Debezium, Apache Spark, PySpark, Spark Structured Streaming, Delta Lake</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Databases & Analytics</h3>
+            <p>MySQL, AWS Glue Data Catalog, Amazon Athena, SQL transformations, dbt</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-cloud"></i></div>
+            <h3>Cloud & Orchestration</h3>
+            <p>AWS S3, Apache Airflow, Docker Compose, pipeline monitoring and scheduling</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Tools & Development</h3>
+            <p>Git, GitHub, Linux, VS Code, Jupyter Notebook, Scikit-learn</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Experience</div>
+          <h2>Internship & <span style="color:var(--cyan)">applied work</span></h2>
+          <p>Practical data preparation, machine-learning evaluation, and customer segmentation tasks.</p>
+        </div>
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3>Data Science & Analytics Intern</h3>
+              <div class="experience-company">DevelopersHub Corporation · Remote</div>
+            </div>
+            <span class="experience-date">Feb 2026 – Mar 2026</span>
+          </div>
+          <p class="experience-intro">Worked on data preparation, feature engineering, classification, model evaluation, clustering, and decision-threshold analysis using Python and machine-learning libraries.</p>
+          <div class="task-grid">
+            <div class="task-card">
+              <span class="task-label">Classification</span>
+              <h4>Bank Marketing</h4>
+              <p>Prepared the UCI Bank Marketing <code>bank.csv</code> dataset, encoded the yes/no target, applied one-hot encoding, and used an 80/20 train-test split. Compared Logistic Regression and Random Forest using confusion matrices, F1-score, ROC curves, and SHAP feature interpretation. The report found Random Forest slightly better; exact metric values were not recorded.</p>
+            </div>
+            <div class="task-card">
+              <span class="task-label">Unsupervised learning</span>
+              <h4>Customer Segmentation</h4>
+              <p>Applied K-Means clustering to the Mall Customers dataset using scaled Annual Income and Spending Score features. Selected five clusters with the elbow method, visualized segments using PCA, and developed segment-specific marketing ideas.</p>
+            </div>
+            <div class="task-card">
+              <span class="task-label">Cost-sensitive evaluation</span>
+              <h4>Loan Default Analysis</h4>
+              <p>Worked with Logistic Regression and CatBoost in a Home Credit Default Risk task. Explored classification thresholds from 0.1 to 0.8 using asymmetric error costs for false positives and false negatives. The final optimal threshold and minimum cost were not confirmed.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Selected work</div>
+          <h2>Featured <span style="color:var(--cyan)">projects</span></h2>
+          <p>End-to-end implementations covering ingestion, streaming, transformation, storage, orchestration, and monitoring.</p>
+        </div>
+
+        <div class="project-group-label">Featured data engineering projects</div>
+        <div class="projects-grid">
+          <article class="project-card featured">
+            <div class="project-head">
+              <div class="project-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div><h3>Secure E-commerce CDC Lakehouse</h3><div class="project-type">Cloud Lakehouse · Change Data Capture</div></div>
+            </div>
+            <p>Built a secure e-commerce lakehouse using the Olist dataset, loading 1.28M+ records across nine MySQL tables. Developed historical Bronze, Silver, and Gold Delta layers, five Gold marts, and 14/14 passing Gold checks. Implemented MySQL binlog CDC with Debezium and Kafka, then processed INSERT, UPDATE, and DELETE events with Spark Structured Streaming into checkpointed live Bronze and PII-protected Silver paths on Amazon S3. Applied HMAC-SHA256 identifier protection, postal-code masking, coordinate rounding, and review-text redaction. Registered analytics in Glue, queried 99,441 order-fact rows in Athena, and ran six dbt models with five passing tests.</p>
+            <div class="project-flow"><strong>Data flow</strong><br>Olist CSV → Python → MySQL → Debezium → Kafka → Spark / Delta Lake → S3 → Glue & Athena → dbt</div>
+            <div class="tech-tags"><span>Python</span><span>MySQL</span><span>Debezium</span><span>Kafka</span><span>Spark</span><span>Delta Lake</span><span>AWS S3</span><span>Glue</span><span>Athena</span><span>dbt</span><span>Airflow</span></div>
+            <div class="project-footer"><span class="project-result">1.28M+ records · 14/14 checks</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/Secure-E-commerce-CDC-Lakehouse" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+            <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/Secure-E-commerce-CDC-Lakehouse" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/Secure-E-commerce-CDC-Lakehouse</a></div>
+          </article>
+
+          <article class="project-card featured">
+            <div class="project-head">
+              <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div><h3>Real-Time Stock Data Pipeline on AWS</h3><div class="project-type">Event Ingestion · Cloud Analytics</div></div>
+            </div>
+            <p>Developed a stock data pipeline that collects AAPL, MSFT, and GOOGL quotes from the Finnhub API using a Python producer and Kafka topic. Spark processing jobs consume available Kafka records, land raw JSON in Amazon S3, and transform the Raw layer into cleaned and deduplicated Silver Parquet data. Integrated Glue Data Catalog and Athena for SQL analytics, built dbt staging and daily-metrics models, and configured Airflow tasks for AWS checks, Glue setup, Spark processing, Athena registration, and dbt build/tests. The producer polls symbols at a 10-second interval; Spark processes available records in bounded runs rather than remaining continuously active.</p>
+            <div class="project-flow"><strong>Data flow</strong><br>Finnhub API → Python producer → Kafka → Spark → S3 Raw JSON → S3 Silver Parquet → Glue / Athena → dbt</div>
+            <div class="tech-tags"><span>Python</span><span>Finnhub API</span><span>Kafka</span><span>Spark</span><span>AWS S3</span><span>Glue</span><span>Athena</span><span>dbt</span><span>Airflow</span><span>Docker</span></div>
+            <div class="project-footer"><span class="project-result">3 stock symbols · 10-second polling</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/Real-Time-Stock-pipeline-AWS" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+            <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/Real-Time-Stock-pipeline-AWS" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/Real-Time-Stock-pipeline-AWS</a></div>
+          </article>
+
+          <article class="project-card featured">
+            <div class="project-head">
+              <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div><h3>Real-Time Cyber Threat Detection Pipeline</h3><div class="project-type">Streaming Logs · Rule-based Detection</div></div>
+            </div>
+            <p>Built a Python producer-consumer system that streams simulated web-server logs through Apache Kafka. Implemented regex-based detection for SQL injection, XSS, and directory traversal, plus a sliding-window rule for repeated failed logins. Stored processed requests and alerts in MySQL, used Airflow for hourly attack aggregation and recent-log quality checks, and developed a Flask dashboard with Bootstrap and Chart.js for attack summaries and latest alerts. A recorded database snapshot contained 8,426 processed logs, with 2,580 rows flagged in the weblogs table and three observed attack categories.</p>
+            <div class="project-flow"><strong>Data flow</strong><br>Synthetic log producer → Kafka → Python consumer & detection rules → MySQL → Airflow summaries → Flask dashboard</div>
+            <div class="tech-tags"><span>Python</span><span>Kafka</span><span>MySQL</span><span>Airflow</span><span>Flask</span><span>Bootstrap</span><span>Chart.js</span><span>Docker</span></div>
+            <div class="project-footer"><span class="project-result">8,426 processed logs · 3 observed categories</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/Complete-real-time-cyber-threat-detection-pipeline" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+            <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/Complete-real-time-cyber-threat-detection-pipeline" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/Complete-real-time-cyber-threat-detection-pipeline</a></div>
+          </article>
+
+          <article class="project-card featured">
+            <div class="project-head">
+              <div class="project-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+              <div><h3>Pakistan Flood Risk Monitoring System</h3><div class="project-type">API-driven ETL · Environmental Monitoring</div></div>
+            </div>
+            <p>Built a weather-driven monitoring pipeline for Karachi, Lahore, Islamabad, Rawalpindi, and Peshawar. Integrated the OpenWeatherMap API to collect current weather observations and developed Python ETL tasks in Apache Airflow to normalize, process, and store city-level records in MySQL. Applied project-defined risk assessment logic to derive flood-risk indicators and presented weather and risk information through a dashboard. The system is a monitoring prototype based on current weather observations, not an official flood forecasting or emergency warning service.</p>
+            <div class="project-flow"><strong>Data flow</strong><br>OpenWeatherMap API → Python ingestion & transformation → Airflow → MySQL → Monitoring dashboard</div>
+            <div class="tech-tags"><span>Python</span><span>OpenWeatherMap API</span><span>Airflow</span><span>MySQL</span><span>ETL</span><span>Streamlit</span></div>
+            <div class="project-footer"><span class="project-result">5 Pakistani cities monitored</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/airflow-flood-early-warning-system" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+            <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/airflow-flood-early-warning-system" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/airflow-flood-early-warning-system</a></div>
+          </article>
+        </div>
+
+        <div class="secondary-projects">
+          <div class="project-group-label">Additional data projects</div>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-head"><div class="project-icon"><i class="fa-solid fa-table"></i></div><div><h3>Customer Transactions Data Warehouse</h3><div class="project-type">SQL · Analytics & Data Modeling</div></div></div>
+              <p>Designed a SQL-based customer transactions warehouse and used joins, aggregations, and window functions to prepare structured data for analytical queries and reporting.</p>
+              <div class="tech-tags"><span>SQL</span><span>Data Warehousing</span><span>Window Functions</span></div>
+              <div class="project-footer"><span class="project-result">Analytical data modeling</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/Customer-Transactions-Data-Warehouse" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repository</a></div>
+              <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/Customer-Transactions-Data-Warehouse" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/Customer-Transactions-Data-Warehouse</a></div>
+            </article>
+            <article class="project-card">
+              <div class="project-head"><div class="project-icon"><i class="fa-solid fa-arrows-left-right"></i></div><div><h3>ETL Pipeline for Border Crossing Data</h3><div class="project-type">Python · Data Transformation</div></div></div>
+              <p>Built a Python ETL workflow to ingest border-crossing records, clean and standardize fields, and aggregate data into analysis-ready outputs for reporting.</p>
+              <div class="tech-tags"><span>Python</span><span>ETL</span><span>Data Cleaning</span></div>
+              <div class="project-footer"><span class="project-result">Batch data processing</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/ETL_pipeline-for-border-crossing-data" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repository</a></div>
+              <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/ETL_pipeline-for-border-crossing-data" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/ETL_pipeline-for-border-crossing-data</a></div>
+            </article>
+            <article class="project-card">
+              <div class="project-head"><div class="project-icon"><i class="fa-solid fa-chart-column"></i></div><div><h3>Daily Sales Aggregation & Reporting Pipeline</h3><div class="project-type">Python · SQL · Reporting Automation</div></div></div>
+              <p>Developed a daily sales data workflow using Python and SQL transformations to clean transactional inputs, calculate aggregated metrics, and prepare repeatable reporting outputs.</p>
+              <div class="tech-tags"><span>Python</span><span>SQL</span><span>Aggregation</span><span>Reporting</span></div>
+              <div class="project-footer"><span class="project-result">Scheduled-style reporting workflow</span><a class="repo-link" href="https://github.com/mdaniyaldev2003-cpu/Daily-Sales-Aggregation-Reporting-Pipeline" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repository</a></div>
+              <div class="repo-url"><a href="https://github.com/mdaniyaldev2003-cpu/Daily-Sales-Aggregation-Reporting-Pipeline" target="_blank" rel="noopener">github.com/mdaniyaldev2003-cpu/Daily-Sales-Aggregation-Reporting-Pipeline</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Credentials</div>
+          <h2>Certificates & <span style="color:var(--cyan)">learning</span></h2>
+          <p>Professional programs and focused coursework related to data engineering and databases.</p>
+        </div>
+        <div class="cert-grid">
+          <a class="cert-card" href="https://coursera.org/verify/professional-cert/YTTUWY5NG5VR" target="_blank" rel="noopener">
+            <div class="cert-icon"><i class="fa-brands fa-ibm"></i></div>
+            <span class="cert-badge">IBM · 16 courses</span>
+            <h3>IBM Data Engineering Professional Certificate</h3>
+            <p>Relational databases, ETL, Airflow, Kafka, data warehousing, NoSQL, Spark, and a hands-on capstone.</p>
+            <span class="cert-link">Verify certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="cert-card" href="https://coursera.org/verify/professional-cert/DNTQFGW90GQZ" target="_blank" rel="noopener">
+            <div class="cert-icon"><i class="fa-brands fa-google"></i></div>
+            <span class="cert-badge">Google Cloud · 5 courses</span>
+            <h3>Preparing for Google Cloud Certification: Cloud Data Engineer</h3>
+            <p>Exam preparation covering data lakes, warehouses, batch and streaming pipelines, analytics, and Google Cloud services.</p>
+            <span class="cert-link">Verify certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="cert-card" href="https://coursera.org/verify/professional-cert/S6L2E3DPHFNR" target="_blank" rel="noopener">
+            <div class="cert-icon"><i class="fa-brands fa-ibm"></i></div>
+            <span class="cert-badge">IBM · 11 courses</span>
+            <h3>IBM Relational Database Administrator with GenAI</h3>
+            <p>Database design, SQL querying, security, backups, performance tuning, Python, Linux, and Airflow foundations.</p>
+            <span class="cert-link">Verify certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="cert-card" href="https://coursera.org/verify/38EXQEMEGES4" target="_blank" rel="noopener">
+            <div class="cert-icon"><i class="fa-brands fa-google"></i></div>
+            <span class="cert-badge">Google Cloud</span>
+            <h3>Build Batch Data Pipelines on Google Cloud</h3>
+            <p>Coursework on batch data pipeline concepts and implementation on Google Cloud.</p>
+            <span class="cert-link">View certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="cert-card" href="https://coursera.org/verify/LS036JQXHJ2D" target="_blank" rel="noopener">
+            <div class="cert-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <span class="cert-badge">Google Cloud</span>
+            <h3>Build Streaming Data Pipelines on Google Cloud</h3>
+            <p>Coursework on streaming data pipeline architecture and processing.</p>
+            <span class="cert-link">View certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="cert-card" href="https://coursera.org/verify/WU74EUXCC85G" target="_blank" rel="noopener">
+            <div class="cert-icon"><i class="fa-brands fa-ibm"></i></div>
+            <span class="cert-badge">IBM</span>
+            <h3>ETL and Data Pipelines with Shell, Airflow & Kafka</h3>
+            <p>Coursework focused on command-line tools, workflow orchestration, Kafka, and ETL pipelines.</p>
+            <span class="cert-link">View certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let's build something <span style="color:var(--cyan)">with data.</span></h2>
+            <p>I am interested in Junior Data Engineer opportunities, internships, and conversations around data pipelines, streaming systems, and cloud data platforms.</p>
+            <div class="contact-links">
+              <a href="mailto:daniyalman2003@gmail.com"><i class="fa-regular fa-envelope"></i> daniyalman2003@gmail.com</a>
+              <a href="tel:+923075332565"><i class="fa-solid fa-phone"></i> +92 307 5332565</a>
+              <a href="https://github.com/mdaniyaldev2003-cpu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+              <a href="https://www.linkedin.com/in/muhammad-daniyal-773786384" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+          </div>
+          <a class="btn btn-primary contact-mail" href="mailto:daniyalman2003@gmail.com?subject=Data%20Engineering%20Opportunity"><i class="fa-regular fa-paper-plane"></i> Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Muhammad Daniyal. Built with a focus on data engineering.</span>
+      <span><a href="#home">Back to top ↑</a> · <a href="https://github.com/mdaniyaldev2003-cpu" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/muhammad-daniyal-773786384" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const backTop = document.getElementById("backTop");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    window.addEventListener("scroll", () => {
+      const scrolled = window.scrollY > 24;
+      header.classList.toggle("scrolled", scrolled);
+      backTop.classList.toggle("visible", window.scrollY > 420);
+    }, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
